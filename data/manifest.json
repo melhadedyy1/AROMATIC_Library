@@ -35,7 +35,7 @@
     "kits":  [
                  {
                      "id":  "kit-01",
-                     "title":  "العطور الراقية — Travel Size 50ml",
+                     "title":  "العطور الرايقة — Travel Size 50ml",
                      "englishTitle":  "Travel Size Perfumes",
                      "categoryId":  "perfumes",
                      "description":  "المرجع التدريبي للعطور الرايقة وحقيبة 50 مل.",
@@ -44,7 +44,7 @@
                      "cover":  "covers/01.png",
                      "pageCount":  20,
                      "tags":  [
-                                  "العطور الراقية — Travel Size 50ml",
+                                  "العطور الرايقة — Travel Size 50ml",
                                   "Travel Size Perfumes"
                               ],
                      "status":  "published",
