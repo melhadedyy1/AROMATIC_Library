@@ -1,0 +1,48 @@
+/* ============ القارئ ============ */
+html.rd-lock{overflow:hidden}
+.rd{position:fixed;inset:0;z-index:60;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--mist);color:var(--ink);direction:rtl}
+.rd-bar{position:relative;display:flex;align-items:center;gap:8px;min-height:60px;padding:6px 12px;background:var(--white);border-bottom:1px solid var(--line)}
+.rd-title{flex:1;min-width:0;font-size:var(--t16);font-weight:700;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd-group{display:flex;align-items:center;gap:2px}
+.rd-sep{width:1px;height:24px;background:var(--line);margin-inline:6px}
+.rd-page-field{display:flex;align-items:center;gap:6px;font-size:var(--t14);color:var(--ink-2);padding-inline:6px}
+.rd-page-field input{width:56px;height:44px;border:1px solid var(--line);border-radius:var(--r-s);text-align:center;background:var(--white);font-size:var(--t14);-moz-appearance:textfield}
+.rd-page-field input::-webkit-outer-spin-button,.rd-page-field input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.rd-zoom{min-width:48px;text-align:center;font-size:var(--t14);color:var(--ink-2)}
+.rd-prog{position:absolute;inset-inline:0;bottom:-1px;height:3px;background:transparent}
+.rd-prog i{display:block;height:100%;width:0;background:var(--gold);transform-origin:right;transition:width .25s var(--ease)}
+
+.rd-view{position:relative;overflow:auto;overscroll-behavior:contain;padding:24px 16px 48px;scroll-behavior:auto;outline:none;-webkit-overflow-scrolling:touch}
+.rd-pages{display:flex;flex-direction:column;align-items:center;gap:16px;width:max-content;min-width:100%}
+.rd-page{position:relative;flex:none;background:var(--white);box-shadow:0 1px 2px rgba(11,35,82,.12),0 8px 24px rgba(11,35,82,.10);overflow:hidden}
+.rd-page canvas,.rd-page img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.rd-page img{object-fit:contain;background:var(--white)}
+.rd-page .rd-prev{opacity:0;transition:opacity .15s}
+.rd-page .rd-prev.is-on{opacity:1}
+.rd-page canvas{opacity:0;transition:opacity .2s}
+.rd-page canvas.is-on{opacity:1}
+.rd-page::after{content:attr(data-n);position:absolute;inset-inline-end:10px;bottom:8px;font-size:var(--t12);color:var(--ink-2);opacity:.0}
+
+.rd-status{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;padding:24px;pointer-events:none}
+.rd-status[hidden]{display:none}
+.rd-status p{font-size:var(--t16);color:var(--ink-2)}
+.rd-meter{width:min(280px,70vw);height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.rd-meter i{display:block;height:100%;width:0;background:var(--brand);transition:width .2s linear}
+.rd-status .btn{pointer-events:auto}
+
+.rd-frame{width:100%;height:100%;border:0;background:var(--white)}
+.rd-note{padding:10px 16px;background:var(--white);border-bottom:1px solid var(--line);font-size:var(--t14);color:var(--ink-2)}
+
+/* الشريط السفلي: للهاتف فقط */
+.rd-foot{display:none}
+
+@media (max-width:959px){
+  .rd-bar{min-height:52px;padding:4px 8px}
+  .rd-zoomset,.rd-page-field,.rd-sep,.rd-nav{display:none}
+  .rd-view{padding:12px 8px 24px}
+  .rd-pages{gap:10px}
+  .rd-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 12px calc(4px + env(safe-area-inset-bottom));background:var(--white);border-top:1px solid var(--line)}
+  .rd-foot .nums{font-size:var(--t14);color:var(--ink-2)}
+}
+
+@media (pointer:coarse){.rd-page-field input{height:44px;font-size:16px}}

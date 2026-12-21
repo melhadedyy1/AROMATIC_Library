@@ -1,0 +1,146 @@
+/* ============ الصفحة الرئيسية: رسوم الأبواب وبطاقات المتابعة ============
+   الحركة بـtransform وopacity فقط. الافتراضي «متوقفة»، وتعمل مع .is-live (الباب ظاهر في الشاشة).
+   عند تقليل الحركة تنتهي الحركة فورًا فتبقى التكوينات الثابتة المعرّفة هنا كحالة أساسية. */
+
+.is-live,.is-live *{animation-play-state:running!important}
+.art{position:absolute;pointer-events:none;z-index:1}
+.art .ico{margin:0;color:inherit;width:auto;height:auto}
+.door--studio,.door--podcast{min-height:250px}
+.door--ready{min-height:204px}
+
+/* ---- مكتبة المعرفة: كل كرت يبدّل غلافه ---- */
+.fan-slot{position:absolute;top:0;width:29%;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:var(--mist);box-shadow:0 10px 24px rgba(0,0,0,.32)}
+.fan-slot:nth-child(1){inset-inline-start:5%;transform:translateY(22px)}
+.fan-slot:nth-child(2){inset-inline-start:35.5%}
+.fan-slot:nth-child(3){inset-inline-start:66%;transform:translateY(22px)}
+.fan-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fan-slot img+img{opacity:0}
+.fan.is-cycling .fan-slot img{animation:fanx 10s ease-in-out infinite;animation-delay:calc(var(--k,0)*-5s - var(--s,0s))}
+@keyframes fanx{
+  0%{opacity:0;transform:translateY(14px) scale(1.06)}
+  5%{opacity:1;transform:none}
+  47%{opacity:1;transform:none}
+  52%{opacity:0;transform:translateY(-8px) scale(1.04)}
+  100%{opacity:0;transform:translateY(-8px) scale(1.04)}
+}
+
+/* ---- الدروس المرئية: صفحات تُقلب بيد، تنثني بمنظور ثلاثي الأبعاد حول حافتها ----
+   الدورة 10.8s للصفحة و3.6s لليد، فتتزامن اللمسة (50%) مع بداية الانثناء (16.67%) في كل صفحة. */
+.art--pages{inset-block-start:18px;inset-inline-end:44px;width:172px;aspect-ratio:16/9;perspective:620px}
+.pg{position:absolute;inset:0;border-radius:8px;overflow:hidden;background:#F4F7FC;box-shadow:0 8px 20px rgba(11,35,82,.28);transform-origin:0 50%;
+  animation:pg 10.8s linear infinite}
+.pg img{width:100%;height:100%;object-fit:cover;animation:pgimg 10.8s linear infinite;animation-delay:inherit}
+.pg::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(11,35,82,0),rgba(11,35,82,.7));opacity:0;animation:pgshade 10.8s linear infinite;animation-delay:inherit}
+.pg:nth-child(1){z-index:4;animation-delay:0s}
+.pg:nth-child(2){animation-delay:-7.2s;transform:translate(-13px,8px) scale(.88);opacity:.85}
+.pg:nth-child(3){animation-delay:-3.6s;transform:translate(-26px,16px) scale(.76);opacity:.55}
+@keyframes pg{
+  0%,16.67%{transform:none;opacity:1;z-index:4}
+  18.34%{transform:rotateY(-4deg);opacity:1;z-index:4}
+  20.0%{transform:rotateY(-16deg);opacity:1;z-index:4}
+  21.67%{transform:rotateY(-33deg);opacity:1;z-index:4}
+  23.34%{transform:rotateY(-52deg);opacity:1;z-index:4}
+  25.0%{transform:rotateY(-71deg);opacity:1;z-index:4}
+  26.67%{transform:rotateY(-88deg);opacity:1;z-index:4}
+  28.33%{transform:rotateY(-100deg);opacity:1;z-index:4}
+  30%{transform:rotateY(-104deg);opacity:0;z-index:4}
+  30.1%,36%{transform:translate(-26px,16px) scale(.76);opacity:0;z-index:1}
+  38%,63.3%{transform:translate(-26px,16px) scale(.76);opacity:.55;z-index:1}
+  70%,96.7%{transform:translate(-13px,8px) scale(.88);opacity:.85;z-index:2}
+  100%{transform:none;opacity:1;z-index:4}
+}
+@keyframes pgimg{0%,27.83%{opacity:1}28.33%,30%{opacity:0}30.1%,100%{opacity:1}}
+@keyframes pgshade{
+  0%,16.67%{opacity:0}
+  18.34%{opacity:0.09}
+  20.0%{opacity:0.2}
+  21.67%{opacity:0.33}
+  23.34%{opacity:0.45}
+  25.0%{opacity:0.53}
+  26.67%{opacity:0.55}
+  28.33%{opacity:0.55}
+  30%{opacity:.2}
+  30.1%,100%{opacity:0}
+}
+/* اليد: SVG مضمّن في home-art.js؛ origin عند طرف الأصابع فتحدَّد الحركة بمكان اللمس مباشرة */
+.hand{position:absolute;z-index:6;left:0;top:0;width:84px;height:113px;opacity:0;transform-origin:46% 5%;animation:hand 3.6s linear infinite}
+.hand svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 8px rgba(11,35,82,.35))}
+@keyframes hand{
+  0%,5%{opacity:0;transform:translate(231px,64px) rotate(-80deg) scale(1)}
+  22%{opacity:1;transform:translate(197px,56px) rotate(-80deg) scale(1);animation-timing-function:cubic-bezier(.25,.8,.3,1)}
+  46%{opacity:1;transform:translate(145px,50px) rotate(-80deg) scale(1)}
+  50%{opacity:1;transform:translate(128px,50px) rotate(-78deg) scale(0.96)}
+  55%{opacity:1;transform:translate(128px,43px) rotate(-80deg) scale(1)}
+  60%{opacity:1;transform:translate(122px,36px) rotate(-80deg) scale(1)}
+  65%{opacity:1;transform:translate(101px,32px) rotate(-80deg) scale(1)}
+  70%{opacity:1;transform:translate(62px,30px) rotate(-80deg) scale(1)}
+  75%{opacity:1;transform:translate(12px,32px) rotate(-80deg) scale(1)}
+  80%{opacity:1;transform:translate(-37px,36px) rotate(-80deg) scale(1)}
+  85%{opacity:1;transform:translate(-72px,43px) rotate(-80deg) scale(1)}
+  90%{opacity:1;transform:translate(-85px,50px) rotate(-80deg) scale(1)}
+  94%{opacity:0;transform:translate(-99px,60px) rotate(-72deg) scale(0.96)}
+  100%{opacity:0;transform:translate(231px,64px) rotate(-80deg) scale(1)}
+}
+
+/* ---- البودكاست: تذبذبات وخيارات ---- */
+.art--audio{inset-block-start:18px;inset-inline-end:24px;width:172px;display:grid;gap:8px}
+.art--audio .wave{height:40px;padding:0}
+.art--audio .wave i{background:var(--brand);opacity:.85;max-width:5px}
+.art--audio .wave i.is-hi{background:var(--gold);opacity:1}
+.dchips{display:grid;gap:6px}
+.dchip{position:relative;display:flex;align-items:center;min-height:30px;padding:0 14px;border-radius:999px;background:var(--white);border:1px solid var(--line);
+  font-size:var(--t14);font-weight:500;color:var(--ink);white-space:nowrap}
+.dchip-on{position:absolute;inset:-1px;display:flex;align-items:center;gap:8px;padding:0 14px;border-radius:999px;background:var(--brand);color:#fff;opacity:0;animation:dchip 6s ease-in-out infinite}
+.dchip-on .ico{width:12px;height:12px}
+.dchip:nth-child(1) .dchip-on{opacity:1}
+.dchip:nth-child(2) .dchip-on{animation-delay:-3s}
+@keyframes dchip{0%{opacity:0}6%,44%{opacity:1}50%,100%{opacity:0}}
+
+/* ---- اختبر معلوماتك: سؤال بخيارات وعلامة صح ---- */
+.art--quiz{inset-block-start:20px;inset-inline-end:28px;width:300px;height:162px}
+.qc{position:absolute;inset:0;display:grid;align-content:start;gap:10px;padding:14px 16px;border-radius:var(--r-m);background:var(--white);border:1px solid var(--line);box-shadow:0 8px 20px rgba(20,33,61,.1);
+  animation:qc 8s ease-in-out infinite}
+.qc:nth-child(2){opacity:0;animation-delay:-4s}
+@keyframes qc{
+  0%{opacity:0;transform:translateX(18px)}
+  5%,45%{opacity:1;transform:none}
+  50%,100%{opacity:0;transform:translateX(-18px)}
+}
+.qc-top{display:flex;align-items:center;gap:10px}
+.qc-no{font-size:var(--t12);font-weight:700;color:var(--ink-2)}
+.qc-bar{flex:1;height:4px;border-radius:4px;background:var(--mist);overflow:hidden}
+.qc-bar i{display:block;height:100%;width:100%;background:var(--gold);transform-origin:right center}
+.qc-q{display:grid;gap:6px}
+.qc b{display:block;height:8px;border-radius:4px;background:var(--mist)}
+.qc-q b:first-child{width:92%}
+.qc-q b:last-child{width:60%}
+.qc-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{position:relative;display:flex;align-items:center;gap:8px;height:30px;padding:0 8px;border-radius:var(--r-s);border:1px solid var(--line)}
+.opt-l{display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:50%;background:var(--mist);font-size:var(--t12);font-weight:700;color:var(--brand)}
+.opt b{flex:1;height:6px}
+.opt-ok{position:absolute;inset:-1px;display:flex;align-items:center;justify-content:space-between;padding:0 8px;border-radius:var(--r-s);border:1px solid var(--ok);background:rgba(31,122,87,.1);
+  color:var(--ok);opacity:0;animation:ok 8s ease-in-out infinite}
+.qc:nth-child(2) .opt-ok{animation-delay:-4s}
+.art .opt-ok .ico{width:16px;height:16px;margin-inline-start:auto}
+.opt-ok svg{stroke-width:3}
+.opt.is-sel .opt-l{background:var(--brand);color:#fff}
+@keyframes ok{0%,26%{opacity:0}32%,45%{opacity:1}50%,100%{opacity:0}}
+
+@media (max-width:1180px){
+  .door--studio,.door--podcast{min-height:270px}
+}
+@media (max-width:959px){
+  .door--studio,.door--podcast{min-height:250px}
+  .door--ready{min-height:230px}
+  .art--pages{inset-inline-end:44px}
+  .art--audio{inset-inline-end:20px}
+  .art--quiz{width:min(300px,calc(100% - 44px));inset-inline-end:22px}
+}
+@media (max-width:600px){
+  .door--ready{min-height:0}
+  .door--ready>.ico{display:none}
+  .door--ready .art--quiz{position:relative;inset:auto;width:100%;height:162px;margin-bottom:18px}
+}
+
+/* الأصل «متوقفة»: تُكتب أخيرًا بخصوصية أعلى لأن اختصار animation يعيد الحالة إلى running */
+.art:not(.is-live) *,.fan:not(.is-live) .fan-slot img{animation-play-state:paused}

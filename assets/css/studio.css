@@ -1,0 +1,128 @@
+/* ============ استوديو التعلّم ============ */
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:28px}
+.path{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;text-align:start;padding:12px 20px;border-radius:var(--r-m);
+  background:var(--white);border:1px solid var(--line);transition:border-color .18s,background .18s,color .18s}
+.path:hover{border-color:var(--brand)}
+.path strong{font-size:var(--t18);font-weight:700;line-height:1.5}
+.path span{font-size:var(--t14);color:var(--ink-2)}
+.path small{font-size:var(--t14);color:var(--ink-2);white-space:nowrap}
+.path[aria-selected=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.path[aria-selected=true] span,.path[aria-selected=true] small{color:#C9D6EE}
+
+.studio-switch{display:none;margin-bottom:20px}
+.studio-switch a{min-height:44px;flex:1;justify-content:center}
+.lesson-layout{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:32px;align-items:start}
+.lesson-layout>.void{grid-column:1/-1}
+.lesson-layout .items{margin-top:0}
+.pod-ctrl-pad{min-width:56px}
+
+.screen{position:relative;aspect-ratio:16/9;border-radius:var(--r-m);overflow:hidden;background:var(--deep);color:#fff}
+.screen iframe,.screen video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.screen-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+.screen-go{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;width:100%;text-align:center;padding:16px;
+  background:linear-gradient(180deg,rgba(11,35,82,.05),rgba(11,35,82,.7))}
+.screen-go .play{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:#fff;color:var(--brand);transition:transform .2s var(--ease)}
+.screen-go:hover .play{transform:scale(1.06)}
+.screen-go .play .ico{width:32px;height:32px}
+.screen-go b{font-size:var(--t18);font-weight:700;line-height:1.5}
+.screen-go:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.screen--soon .screen-go{cursor:default}
+.screen--soon .play{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
+
+.items{margin-top:16px;border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 4px;text-align:start;border-bottom:1px solid var(--line)}
+.item:hover .item-title{color:var(--brand)}
+.item-ico{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--mist);color:var(--brand)}
+.item-ico .ico{width:20px;height:20px}
+.item-title{display:block;font-size:var(--t16);font-weight:500;line-height:1.5}
+.item-desc{display:block;font-size:var(--t14);color:var(--ink-2);line-height:1.5}
+.item-time{font-size:var(--t14);color:var(--ink-2)}
+.item[aria-current=true] .item-ico{background:var(--brand);color:#fff}
+.item[aria-current=true] .item-title{color:var(--brand);font-weight:700}
+.item.is-soon{opacity:.75}
+
+/* مشغّل الصوت */
+.pod{padding:24px 28px;border-radius:var(--r-m);background:var(--mist)}
+.pod-now{font-size:var(--t14);color:var(--ink-2)}
+.pod-title{font-size:var(--t18);font-weight:700;line-height:1.5;margin-top:2px}
+.pod-seek{display:block;width:100%;margin:16px 0 4px;accent-color:var(--brand);height:44px;direction:rtl}
+.pod-times{display:flex;justify-content:space-between;font-size:var(--t14);color:var(--ink-2)}
+.pod-ctrl{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px}
+.pod-play{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--brand);color:#fff;transition:background .18s}
+.pod-play:hover{background:var(--deep)}
+.pod-play .ico{width:26px;height:26px}
+.pod-skip{position:relative;width:52px;min-width:44px;height:52px}
+.pod-skip .ico{width:34px;height:34px;stroke-width:1.5}
+.pod-skip small{position:absolute;inset:0;display:grid;place-items:center;font-size:var(--t12);line-height:1;font-weight:700;pointer-events:none;padding-top:2px}
+.pod-rate{min-width:56px;height:44px;border-radius:var(--r-m);font-size:var(--t14);font-weight:700;color:var(--ink-2)}
+.pod-rate:hover{background:rgba(255,255,255,.7);color:var(--brand)}
+.pod .screen{margin-top:16px}
+
+.void{display:grid;justify-items:start;gap:8px;padding:28px;border-radius:var(--r-m);border:1px dashed var(--line);background:var(--white)}
+.void strong{font-size:var(--t18);font-weight:700}
+.void p{font-size:var(--t14);color:var(--ink-2);max-width:42ch}
+.void .ico{width:32px;height:32px;color:var(--brand)}
+
+/* فهرس الدورات */
+.courses{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:40px 28px;margin-top:8px}
+.course{display:flex;flex-direction:column;border-radius:var(--r-m)}
+.course:focus-visible{outline:none}
+.course-media{display:block;position:relative;aspect-ratio:16/9;border-radius:var(--r-m);overflow:hidden;background:var(--deep);
+  outline:2px solid transparent;outline-offset:3px;transition:outline-color .18s}
+.course:hover .course-media{outline-color:var(--brand)}
+.course:focus-visible .course-media{outline:3px solid var(--brand)}
+.course-media img{width:100%;height:100%;object-fit:cover}
+.course-ph{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.7)}
+.course-ph .ico{width:40px;height:40px}
+.course-no{margin-top:16px;font-size:var(--t14);font-weight:500;color:var(--brand)}
+.course-title{margin-top:2px;font-size:var(--t22);font-weight:700;line-height:1.4}
+.course:hover .course-title{color:var(--brand)}
+.course-meta{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:6px;font-size:var(--t14);color:var(--ink-2)}
+.page-head .course-meta{margin-top:8px}
+
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-block-end:4px;font-size:var(--t14);font-weight:500;color:var(--brand)}
+.back .ico{width:18px;height:18px}
+.back:hover{text-decoration:underline}
+.pod-sub{margin-top:4px;font-size:var(--t16);color:var(--ink-2);line-height:1.6}
+
+.course-media--wave{background:linear-gradient(135deg,var(--deep),var(--brand))}
+.course-media--wave .wave{position:absolute;inset:0}
+.course-badge{position:absolute;inset-block-start:14px;inset-inline-start:14px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;
+  background:rgba(255,255,255,.14);color:#fff}
+.course-badge .ico{width:22px;height:22px}
+
+@media (max-width:959px){
+  .paths{gap:8px;margin-bottom:20px}
+  .path{padding:12px 14px}
+  .path strong{font-size:var(--t16)}
+  .studio-switch{display:flex}
+  .lesson-layout{display:block}
+  .lesson-layout .items{margin-top:16px}
+}
+
+@media (max-width:560px){
+  .path{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
+}
+
+/* ---- بحث الدروس وبطاقات المتابعة في أعلى الفهرس ---- */
+.studio-search{margin-bottom:20px;max-width:640px}
+.studio-search input{font-size:max(16px,var(--t16))}
+.resumes{margin-bottom:28px}
+.sres{margin-bottom:28px}
+.sres[hidden],.courses[hidden],.resumes[hidden]{display:none}
+.sres-count{font-size:var(--t14);color:var(--ink-2);margin-bottom:8px}
+.sres-group{margin-top:16px}
+.sres-group h2{font-size:var(--t22);font-weight:700;line-height:1.4}
+.sres-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;min-height:64px;padding:12px 8px;border-bottom:1px solid var(--line);border-radius:var(--r-s)}
+.sres-row:hover{background:var(--mist)}
+.sres-row:focus-visible{outline:3px solid var(--brand);outline-offset:-3px}
+.sres-body{display:grid;gap:2px;min-width:0}
+.sres-from{font-size:var(--t12);color:var(--ink-2)}
+.sres-row mark{background:rgba(209,160,42,.3);color:var(--ink);border-radius:3px;padding:0}
+.sres-empty{display:grid;justify-items:start;gap:10px;padding:24px;border:1px dashed var(--line);border-radius:var(--r-m);background:var(--white)}
+.sres-empty .ico{width:28px;height:28px;color:var(--brand)}
+.sres-empty strong{font-size:var(--t18);font-weight:700}
+.sres-empty p{font-size:var(--t14);color:var(--ink-2)}
+.ssug{display:flex;flex-wrap:wrap;gap:8px}
+.ssug button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--white);font-weight:500;color:var(--brand)}
+.ssug button:hover{border-color:var(--brand)}
