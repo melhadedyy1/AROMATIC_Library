@@ -24,8 +24,12 @@ layout below, so the home page is ~240 KB and each PDF, preview or video is fetc
 │   └── search.js               Search index
 ├── content/
 │   ├── kits/NN.pdf             One PDF per kit
+│   ├── kits/NN.webp            Kit cover, 1200x900 (built by tools/build_covers.py)
 │   ├── kits/NN.pages           Pre-rendered WebP page previews (read with HTTP Range)
 │   └── media/                  Lesson videos (.mp4) and podcasts (.mp3 / .m4a)
+├── tools/
+│   ├── build_covers.py         Draws the kit covers
+│   └── covers/                 Cover background, logo and taglines.json
 └── scripts/
     ├── unbundle.ps1            Unpacks the single-file HTML into this layout
     └── serve.ps1               Local preview server
@@ -56,6 +60,21 @@ GitHub Pages serves the new version about a minute after the push.
 
 GitHub rejects files over 100 MB. For long videos, use an unlisted YouTube link in
 `data/media.js` (`type:'youtube'`) instead of a file.
+
+## Kit covers
+
+Every kit has the same cover: background, logo, the kit's title and one line under it.
+The title is `title` in `data/kits.js`, verbatim. The line comes from `tools/covers/taglines.json`.
+
+```powershell
+pip install playwright              # once; draws with the installed Chrome or Edge
+python tools\build_covers.py        # all kits
+python tools\build_covers.py 03 12  # only these kits
+```
+
+The script writes `content/kits/NN.webp` and changes only `cover` and `coverRatio` in
+`data/kits.js`. Run it after changing a title or a line, after adding a kit, and after
+`unbundle.ps1`, which restores the covers stored in the single-file HTML.
 
 ## Local preview
 
