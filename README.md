@@ -26,10 +26,11 @@ layout below, so the home page is ~240 KB and each PDF, preview or video is fetc
 │   ├── kits/NN.pdf             One PDF per kit
 │   ├── kits/NN.webp            Kit cover, 1200x900 (built by tools/build_covers.py)
 │   ├── kits/NN.pages           Pre-rendered WebP page previews (read with HTTP Range)
-│   └── media/                  Lesson videos (.mp4) and podcasts (.mp3 / .m4a)
+│   └── media/                  Lesson videos (.mp4), their covers (.webp) and podcasts (.mp3 / .m4a)
 ├── tools/
 │   ├── build_covers.py         Draws the kit covers
-│   └── covers/                 Cover background, logo and taglines.json
+│   ├── build_lesson_covers.py  Draws the video lesson covers
+│   └── covers/                 Cover background, logo, taglines.json and course-colors.json
 └── scripts/
     ├── unbundle.ps1            Unpacks the single-file HTML into this layout
     └── serve.ps1               Local preview server
@@ -75,6 +76,19 @@ python tools\build_covers.py 03 12  # only these kits
 The script writes `content/kits/NN.webp` and changes only `cover` and `coverRatio` in
 `data/kits.js`. Run it after changing a title or a line, after adding a kit, and after
 `unbundle.ps1`, which restores the covers stored in the single-file HTML.
+
+## Lesson covers
+
+Video lessons use the same background and logo, with the course name, the lesson title and its number.
+The names come from `data/media.js`; each course's colour is in `tools/covers/course-colors.json`.
+
+```powershell
+python tools\build_lesson_covers.py           # all lessons
+python tools\build_lesson_covers.py sales-l1  # only this lesson
+```
+
+The script writes `content/media/<lesson id>.webp` and changes only `poster` in `data/media.js`.
+Run it after adding or renaming a lesson, and after `unbundle.ps1`.
 
 ## Local preview
 
