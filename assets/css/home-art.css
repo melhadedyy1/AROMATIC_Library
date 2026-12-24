@@ -11,8 +11,13 @@
 /* ---- مكتبة المعرفة: كروت تدور، وتحتها منصة منتجات الكرت الأوسط ----
    المواضع نفسها مكتوبة في spot() داخل home-art.js لأنها نقاط الحركة */
 .fan{z-index:1}
-.fan-slot{position:absolute;top:0;inset-inline-start:35.5%;width:29%;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#1b428a;box-shadow:0 10px 24px rgba(0,0,0,.32)}
-.fan-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fan-slot{position:absolute;top:0;inset-inline-start:35.5%;width:29%;aspect-ratio:4/3;border-radius:8px;background:#1b428a;box-shadow:0 10px 24px rgba(0,0,0,.32)}
+.fan-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+/* هالة الكرت الأوسط، وضوء يمر على الكروت واحدًا بعد الآخر */
+.fan-halo,.fan-lit{position:absolute;inset:0;border-radius:inherit;opacity:0}
+.fan-halo{z-index:-1;box-shadow:0 0 0 1px rgba(168,198,255,.6),0 0 30px 5px rgba(96,146,255,.62)}
+.fan-slot[data-p="0"] .fan-halo{opacity:1}
+.fan-lit{background:linear-gradient(160deg,#fff,#dbe7ff 45%,#9fbfff);box-shadow:0 0 30px 6px rgba(150,186,255,.75)}
 .fan-slot[data-p="0"]{z-index:3}
 .fan-slot[data-p="1"]{z-index:2;transform:translate(-105.17%,22px)}
 .fan-slot[data-p="2"]{z-index:2;transform:translate(105.17%,22px)}

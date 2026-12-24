@@ -95,7 +95,8 @@ Run it after adding or renaming a lesson, and after `unbundle.ps1`.
 The library card shows four kits in rotation. The kit in the middle decides which products stand on the stage (`SCENES` in `assets/js/home-art.js`), and the light takes its colour from those products. Only use products that belong to the kit.
 
 - Images: `assets/img/products/*.webp`, transparent cut-outs of AROMATIC's own product photos. Update the width and height in `SCENES` if a file changes.
-- Motion: one timeline per 5 s turn, transform and opacity only. It runs while the card is visible, stops after two rounds, waits for the hand on touch or low-power devices, and is still with reduced motion.
+- Motion: one timeline per turn (5 s, 3.4 s on touch), transform and opacity only. It runs while the card is visible, stops after two rounds, and is still with reduced motion.
+- The cards light up one after the other in each turn, and the middle card keeps a halo.
 - The reflection, shine and pointer tilt are off on touch screens.
 
 ## Home page hand

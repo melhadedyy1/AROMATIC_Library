@@ -140,7 +140,7 @@
   }
 
   /* مكتبة المعرفة: مشهد واحد من كروت ومنتجات. الكرت الأوسط حقيبة، وتحته على المنصة منتجات مذكورة فيها،
-     والإضاءة من لون المنتجات نفسها. كل 5 ثوانٍ يدور المشهد كله في الاتجاه نفسه.
+     والإضاءة من لون المنتجات نفسها. كل 5 ثوانٍ (3.4 على اللمس) يدور المشهد كله في الاتجاه نفسه.
      المنتج: [الملف، العرض، الارتفاع، الحجم من ارتفاع المشهد، 1 أمامي أو 0 خلفي]. gap: المسافة بينها بالنسبة نفسها. */
   var SHOTS = 'assets/img/products/', SCENE = 5000;
   var SCENES = [
@@ -151,6 +151,9 @@
   ];
   function fan(K) {
     var touch = window.matchMedia('(pointer: coarse)').matches, still = window.matchMedia('(prefers-reduced-motion: reduce)'), wide = window.matchMedia('(min-width:1181px)');
+    /* على اللمس إيقاع أسرع: مدة المشهد أقصر والانتقال نفسه أسرع بالخُمس */
+    var LONG = touch ? 3400 : SCENE, FAST = touch ? .8 : 1;
+    function move(node, prop, points) { return track(node, prop, points.map(function (p) { return [p[0] * FAST].concat(p.slice(1)); }), LONG); }
     var list = SCENES.map(function (s) {
       var k = K.filter(function (x) { return x.id === s.kit; })[0];
       return k && { s: s, k: k };
@@ -160,7 +163,8 @@
     var stage = h('span', { class: 'pstage', 'aria-hidden': 'true' }, room);
     list.forEach(function (o, i) {
       /* الكرت الرابع مخفي في البداية، فيُحمَّل غلافه بعد الخمول */
-      o.card = h('span', { class: 'fan-slot' }, i < 2 || i === n - 1 ? cover(o) : null);
+      o.halo = h('i', { class: 'fan-halo' }); o.lit = h('i', { class: 'fan-lit' });
+      o.card = h('span', { class: 'fan-slot' }, o.halo, i < 2 || i === n - 1 ? cover(o) : null, o.lit);
       o.tint = h('i', { style: '--c:' + o.s.tint }); glow.append(o.tint);
       o.group = h('span', { class: 'st-group', style: '--g:' + o.s.gap }); room.append(o.group);
     });
@@ -186,7 +190,7 @@
     /* صور كل مجموعة تُطلب قبل دورها، وتُفك قبل أن تظهر */
     function load(o) {
       if (o.ready) return o.ready;
-      if (!o.card.firstChild) o.card.append(cover(o));
+      if (!o.card.querySelector('img')) o.lit.before(cover(o));
       o.parts = o.s.items.map(function (t) {
         var src = SHOTS + t[0] + '.webp', size = { alt: '', width: t[1], height: t[2], decoding: 'async' };
         function img(cls) { return h('img', Object.assign({ class: cls, src: src }, size)); }
@@ -195,7 +199,7 @@
         o.group.append(item);
         return { item: item, body: body, front: t[4], src: src };
       });
-      return (o.ready = Promise.all(Array.from(o.group.querySelectorAll('img')).concat(o.card.firstChild).map(function (im) {
+      return (o.ready = Promise.all(Array.from(o.group.querySelectorAll('img')).concat(o.card.querySelector('img')).map(function (im) {
         return im.decode ? im.decode().catch(function () {}) : null;
       })));
     }
@@ -208,12 +212,12 @@
       var run = [], last = o.parts.length - 1;
       o.parts.forEach(function (p, i) {
         var t = t0 + (last - i) * 85;
-        run.push(track(p.body, 'transform', [[t, at(-4.2, -.5, .74, -34), LAND], [t + 860, HERE]], SCENE),
-          track(p.body, 'opacity', [[t, 0], [t + 300, 1]], SCENE));
+        run.push(move(p.body, 'transform', [[t, at(-4.2, -.5, .74, -34), LAND], [t + 860, HERE]]),
+          move(p.body, 'opacity', [[t, 0], [t + 300, 1]]));
         /* انجراف كاميرا بطيء: القريب يتحرك أكثر من البعيد، فيظهر العمق */
         if (!touch) {
           var d = p.front ? .16 : .06;
-          run.push(track(p.item, 'transform', [[0, 'translateX(' + -d + 'em)'], [SCENE, 'translateX(' + d + 'em)']], SCENE));
+          run.push(move(p.item, 'transform', [[0, 'translateX(' + -d + 'em)'], [SCENE, 'translateX(' + d + 'em)']]));
           p.item.style.transform = 'translateX(' + d + 'em)';
         }
       });
@@ -224,16 +228,23 @@
           hero.gleam = h('i'); var url = 'url("' + hero.src + '")';
           var mask = h('span', { class: 'st-gleam' }, hero.gleam); mask.style.webkitMaskImage = url; mask.style.maskImage = url; hero.body.append(mask);
         }
-        run.push(track(hero.gleam, 'transform', [[t0 + 1150, 'translateX(-130%)', 'cubic-bezier(.4,0,.3,1)'], [t0 + 2150, 'translateX(230%)']], SCENE));
+        run.push(move(hero.gleam, 'transform', [[t0 + 1150, 'translateX(-130%)', 'cubic-bezier(.4,0,.3,1)'], [t0 + 2150, 'translateX(230%)']]));
       }
       return run;
+    }
+    /* إضاءة الكروت: الأوسط عند وصوله، ثم التالي، ثم السابق */
+    function light() {
+      return [0, 1, 2].map(function (p) {
+        var o = list.filter(function (_, i) { return place(i) === p; })[0], t = p === 0 ? 900 * FAST : LONG * (p === 1 ? .5 : .74), e = 'ease-out';
+        return track(o.lit, 'opacity', [[t, 0, e], [t + 180, .58, 'cubic-bezier(.3,0,.4,1)'], [t + 800, 0]], LONG);
+      });
     }
     function leave(o) {
       var run = [], last = o.parts.length - 1;
       o.parts.forEach(function (p, i) {
         var t = (last - i) * 45;
-        run.push(track(p.body, 'transform', [[t, HERE, AWAY], [t + 460, at(3.2, -.5, .76, 30)]], SCENE),
-          track(p.body, 'opacity', [[t + 140, 1], [t + 440, 0]], SCENE));
+        run.push(move(p.body, 'transform', [[t, HERE, AWAY], [t + 460, at(3.2, -.5, .76, 30)]]),
+          move(p.body, 'opacity', [[t + 140, 1], [t + 440, 0]]));
       });
       return run;
     }
@@ -247,7 +258,7 @@
       if (begun) return; begun = true; busy = true;
       load(list[0]).then(function () {
         stage.classList.add('is-ready');
-        if (can()) play(enter(list[0], 0), function () {}); else { busy = false; }
+        if (can()) play(enter(list[0], 0).concat(light()), function () {}); else { busy = false; }
       });
     }
     function turn() {
@@ -261,14 +272,16 @@
         now = to; b.group.classList.add('is-on');
         list.forEach(function (o, i) {
           var p = from[i], q = place(i);
-          if (p === 0) run.push(track(o.card, 'transform', [[0, spot(0), OUT], [660, spot(2)]], SCENE));
-          else if (q === 0) run.push(track(o.card, 'transform', [[380, spot(1), 'cubic-bezier(.3,.1,.2,1)'], [1120, spot(0)]], SCENE));
-          else if (q === 3) run.push(track(o.card, 'transform', [[0, spot(2)], [330, spot(3)]], SCENE), track(o.card, 'opacity', [[0, 1], [260, 0]], SCENE));
-          else run.push(track(o.card, 'transform', [[620, spot(3), OUT], [1240, spot(1)]], SCENE), track(o.card, 'opacity', [[620, 0], [960, 1]], SCENE));
+          if (p === 0) run.push(move(o.card, 'transform', [[0, spot(0), OUT], [660, spot(2)]]));
+          else if (q === 0) run.push(move(o.card, 'transform', [[380, spot(1), 'cubic-bezier(.3,.1,.2,1)'], [1120, spot(0)]]));
+          else if (q === 3) run.push(move(o.card, 'transform', [[0, spot(2)], [330, spot(3)]]), move(o.card, 'opacity', [[0, 1], [260, 0]]));
+          else run.push(move(o.card, 'transform', [[620, spot(3), OUT], [1240, spot(1)]]), move(o.card, 'opacity', [[620, 0], [960, 1]]));
         });
-        run.push(track(a.tint, 'opacity', [[0, 1], [800, 0]], SCENE), track(b.tint, 'opacity', [[300, 0], [1200, 1]], SCENE));
+        run = run.concat(light());
+        run.push(move(a.halo, 'opacity', [[0, 1], [500, 0]]), move(b.halo, 'opacity', [[600, 0], [1150, 1]]));
+        run.push(move(a.tint, 'opacity', [[0, 1], [800, 0]]), move(b.tint, 'opacity', [[300, 0], [1200, 1]]));
         /* الكرتان لا يتلامسان في هذه اللحظة، فيتبدل ترتيبهما دون أن يُلاحظ */
-        setTimeout(function () { a.card.style.zIndex = 2; b.card.style.zIndex = 3; }, 430);
+        setTimeout(function () { a.card.style.zIndex = 2; b.card.style.zIndex = 3; }, 430 * FAST);
         play(run, rest);
       });
     }
@@ -302,7 +315,7 @@
 
   /* تشغيل الحركة وهي ظاهرة فقط، وبحد أقصى لعدد الأبواب المتحركة معًا على الأجهزة الضعيفة أو اللمسية:
      الأكثر ظهورًا في الشاشة أولًا، والباقي يبقى تكوينًا ثابتًا. على الأجهزة القوية تتحرك كلها.
-     اليد تبدأ حين يظهر معظمها، وعلى الأجهزة الضعيفة تنتظر بقية الرسوم حتى تنتهي حركتها. */
+     اليد تبدأ حين يظهر معظمها، وعلى الأجهزة الضعيفة تنتظر بقية الرسوم حتى تنتهي حركتها، إلا مشهد المكتبة فيعمل معها. */
   function limit() {
     var weak = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
       (window.matchMedia && window.matchMedia('(pointer:coarse)').matches);
@@ -315,7 +328,7 @@
       var live = new Set();
       if (!document.hidden) Array.from(ratio.keys()).filter(function (n) { return ratio.get(n) > (n.setLive ? .55 : 0); })
         .sort(function (a, b) { return ratio.get(b) - ratio.get(a); }).slice(0, cap).forEach(function (n) { live.add(n); });
-      if (cap < 4) live.forEach(function (n) { if (n.pending && n.pending(!n.classList.contains('is-live'))) live = new Set([n]); });
+      if (cap < 4) live.forEach(function (n) { if (n.pending && n.pending(!n.classList.contains('is-live'))) live = new Set(Array.from(live).filter(function (x) { return x === n || x.classList.contains('fan'); })); });
       root.querySelectorAll('.fan,.art').forEach(function (n) {
         var on = live.has(n); if (on === n.classList.contains('is-live')) return;
         n.classList.toggle('is-live', on); if (n.setLive) n.setLive(on);
