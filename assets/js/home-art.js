@@ -6,10 +6,12 @@
   var AR = window.AR, h = AR.h;
 
   /* الدروس المرئية: يد حقيقية تمسك غلاف الدرس وتسحبه فيظهر التالي (الصورة: assets/img/hand.webp).
+     الغلاف الأمامي يظهر كفيديو: زر تشغيل وشريط تقدم. الشريط رسم توضيحي وليس تقدّم المتدرب.
      تعمل مرتين ثم تتوقف، وتعود مرة عند مرور المؤشر، أو عند العودة إليها بالتمرير على شاشات اللمس. مع تقليل الحركة تبقى ثابتة. */
   var FRONT = 'translate(0%,0%) rotate(-11.46deg) scale(1)', LAID = 'translate(0%,0%) rotate(-5deg) scale(1)';
   var POSE = [FRONT, 'translate(-2.6%,10%) rotate(0deg) scale(.92)', 'translate(-6%,17%) rotate(0deg) scale(.84)'];
   var HELD = 'translate(0%,0%) rotate(0deg)', OPEN = 'translate(0%,0%) rotate(6.46deg)', AWAY = 'translate(145%,0%) rotate(6.46deg)';
+  var SHOWN = 'translate(-50%,-50%) scale(1)', SMALL = 'translate(-50%,-50%) scale(.6)';
 
   function pages(M) {
     var posters = [];
@@ -17,8 +19,12 @@
     if (!posters.length) return null;
     var cards = [0, 1, 2].map(function (i) {
       return h('span', { class: 'pg', style: 'transform:' + POSE[i] + ';z-index:' + (3 - i) },
-        h('img', { src: posters[i % posters.length], alt: '', width: 320, height: 180, decoding: 'async' }));
+        h('img', { src: posters[i % posters.length], alt: '', width: 320, height: 180, decoding: 'async' }),
+        h('span', { class: 'vid', style: 'opacity:' + (i ? 0 : 1) },
+          h('span', { class: 'vid-play', style: 'transform:' + SHOWN }, AR.ico('play')),
+          h('span', { class: 'vid-bar' }, h('i', { style: 'transform:scaleX(.42)' }), h('b', { style: 'transform:translateX(-42%)' }))));
     });
+    function part(card, cls) { return card.querySelector(cls); }
     var shade = h('img', { class: 'hand-shade', src: 'assets/img/hand-shadow.webp', alt: '', width: 144, height: 164, decoding: 'async' });
     var hand = h('span', { class: 'hand' }, shade, h('img', { src: 'assets/img/hand.webp', alt: '', width: 720, height: 547, decoding: 'async' }));
     var el = h('span', { class: 'art art--pages', 'aria-hidden': 'true' }, cards, hand);
@@ -44,6 +50,9 @@
         cards.push(cards.shift());
         cards.forEach(function (c, i) { c.style.zIndex = 3 - i; });
         first.style.opacity = '0'; first.style.transform = POSE[2];
+        part(first, '.vid').style.opacity = '0';
+        part(cards[0], '.vid-play').style.transform = SMALL;
+        part(cards[0], 'i').style.transform = 'scaleX(0)'; part(cards[0], 'b').style.transform = 'translateX(0%)';
         shade.style.opacity = '0'; hand.style.transform = AWAY;
         /* الغلاف المنتظر يعرض الدرس التالي إن وُجدت دروس أكثر من البطاقات */
         top = (top + 1) % posters.length;
@@ -56,7 +65,13 @@
       }).then(function () {
         go(shade, { opacity: '1' }, 180, 'ease-out');
         go(cards[0], { transform: FRONT }, 420, OUT);
+        /* 3) الغلاف يصير فيديو: يظهر زر التشغيل ثم يتقدم الشريط */
+        go(part(cards[0], '.vid'), { opacity: '1' }, 320, 'ease-out');
+        go(part(cards[0], '.vid-play'), { transform: SHOWN }, 420, OUT);
         return go(hand, { transform: HELD }, 420, OUT);
+      }).then(function () {
+        go(part(cards[0], 'i'), { transform: 'scaleX(.42)' }, 1600, 'linear');
+        return go(part(cards[0], 'b'), { transform: 'translateX(-42%)' }, 1600, 'linear');
       }).then(function () { busy = false; next(); });
     }
     function next() {
