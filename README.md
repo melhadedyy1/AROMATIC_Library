@@ -95,7 +95,7 @@ Run it after adding or renaming a lesson, and after `unbundle.ps1`.
 `assets/img/hand.webp` (and its contact shadow, `hand-shadow.webp`) is cut out from a photo by Thalia Karr on Unsplash,
 free for commercial use under the [Unsplash License](https://unsplash.com/license):
 https://unsplash.com/photos/person-holding-blue-card-with-white-background-V83aFY738OI. The sleeve is drawn.
-The motion is in `assets/js/home-art.js`: it plays twice, then again on hover, and stays still on phones and with reduced motion.
+The motion is in `assets/js/home-art.js`: it plays twice, then again on hover (or when scrolled back to on touch screens), and stays still with reduced motion.
 
 ## Local preview
 

@@ -6,7 +6,7 @@
   var AR = window.AR, h = AR.h;
 
   /* الدروس المرئية: يد حقيقية تمسك غلاف الدرس وتسحبه فيظهر التالي (الصورة: assets/img/hand.webp).
-     تعمل مرتين ثم تتوقف، وتعود مرة عند مرور المؤشر. على الجوال ومع تقليل الحركة تبقى ثابتة. */
+     تعمل مرتين ثم تتوقف، وتعود مرة عند مرور المؤشر، أو عند العودة إليها بالتمرير على شاشات اللمس. مع تقليل الحركة تبقى ثابتة. */
   var FRONT = 'translate(0%,0%) rotate(-11.46deg) scale(1)', LAID = 'translate(0%,0%) rotate(-5deg) scale(1)';
   var POSE = [FRONT, 'translate(-2.6%,10%) rotate(0deg) scale(.92)', 'translate(-6%,17%) rotate(0deg) scale(.84)'];
   var HELD = 'translate(0%,0%) rotate(0deg)', OPEN = 'translate(0%,0%) rotate(6.46deg)', AWAY = 'translate(145%,0%) rotate(6.46deg)';
@@ -22,11 +22,10 @@
     var shade = h('img', { class: 'hand-shade', src: 'assets/img/hand-shadow.webp', alt: '', width: 144, height: 164, decoding: 'async' });
     var hand = h('span', { class: 'hand' }, shade, h('img', { src: 'assets/img/hand.webp', alt: '', width: 720, height: 547, decoding: 'async' }));
     var el = h('span', { class: 'art art--pages', 'aria-hidden': 'true' }, cards, hand);
-    var live = false, busy = false, left = 2, timer = 0, bound = false, top = 2;
+    var live = false, busy = false, left = 2, touch = window.matchMedia('(pointer: coarse)').matches, timer = 0, bound = false, top = 2;
 
     function can() {
-      return live && el.isConnected && !!el.animate && window.innerWidth >= 960 &&
-        !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !window.matchMedia('(pointer: coarse)').matches;
+      return live && el.isConnected && !!el.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     }
     function go(node, to, ms, ease) {
       var from = {}, k;
@@ -62,12 +61,12 @@
     }
     function next() {
       clearTimeout(timer);
-      if (left > 0 && can()) timer = setTimeout(function () { if (!busy && can()) { left--; cycle(); } }, 1900);
+      if (left > 0 && can()) timer = setTimeout(function () { if (!busy && can()) { left--; cycle(); } }, touch ? 1200 : 1900);
     }
     el.setLive = function (on) {
       live = on;
       if (!bound && el.parentNode) { bound = true; el.parentNode.addEventListener('mouseenter', function () { if (!busy) { clearTimeout(timer); cycle(); } }); }
-      if (on) next(); else clearTimeout(timer);
+      if (on) { if (touch && !left) left = 1; next(); } else clearTimeout(timer);
     };
     return el;
   }
