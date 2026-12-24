@@ -90,6 +90,10 @@ python tools\build_lesson_covers.py sales-l1  # only this lesson
 The script writes `content/media/<lesson id>.webp` and changes only `poster` in `data/media.js`.
 Run it after adding or renaming a lesson, and after `unbundle.ps1`.
 
+## Home page microphone
+
+The podcast card draws its microphone as inline SVG (`MIC` in `assets/js/home-art.js`), made for this site. The bars are listed from the microphone outward and each starts a little later, so the sound appears to leave it. Transform only, and it runs while the card is visible.
+
 ## Home page product stage
 
 The library card shows four kits in rotation. The kit in the middle decides which products stand on the stage (`SCENES` in `assets/js/home-art.js`), and the light takes its colour from those products. Only use products that belong to the kit.

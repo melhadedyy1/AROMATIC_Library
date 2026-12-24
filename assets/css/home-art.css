@@ -80,19 +80,30 @@
 .hand img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
 .hand .hand-shade{inset:26% auto auto 0;width:20%;height:30%}
 
-/* ---- البودكاست: تذبذبات وخيارات ---- */
-.art--audio{inset-block-start:18px;inset-inline-end:24px;width:172px;display:grid;gap:8px}
-.art--audio .wave{height:40px;padding:0}
-.art--audio .wave i{background:var(--brand);opacity:.85;max-width:5px}
-.art--audio .wave i.is-hi{background:var(--gold);opacity:1}
+/* ---- البودكاست: مايك وذبذبات تخرج منه، ثم أسماء البرامج ---- */
+.art--audio{top:0;left:0;right:0;height:140px}
+.mic{position:absolute;right:18px;top:8px;width:69px;height:104px;transform-origin:50% 40%;animation:mic 1.5s ease-in-out infinite}
+.mic svg{width:100%;height:100%;max-width:none;overflow:visible}
+@keyframes mic{0%,100%{transform:none}35%{transform:scale(1.035)}}
+.mic-wave{position:absolute;left:24px;right:96px;top:14px;height:48px;display:flex;flex-direction:row-reverse;align-items:center;gap:4.2px;overflow:hidden;direction:ltr;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 44px);mask-image:linear-gradient(90deg,transparent,#000 44px)}
+.mic-wave i{flex:none;width:4px;border-radius:4px;background:var(--brand);animation:sound 1.5s ease-in-out infinite}
+.mic-wave i.is-hi{background:var(--gold)}
+@keyframes sound{0%,100%{transform:scaleY(.5)}35%{transform:none}60%{transform:scaleY(.72)}}
+.art--audio .dchips{position:absolute;left:24px;top:66px;width:172px}
 .dchips{display:grid;gap:6px}
-.dchip{position:relative;display:flex;align-items:center;min-height:30px;padding:0 14px;border-radius:999px;background:var(--white);border:1px solid var(--line);
+.dchip{position:relative;display:flex;align-items:center;gap:8px;min-height:30px;padding:0 14px;border-radius:999px;background:var(--white);border:1px solid var(--line);
   font-size:var(--t14);font-weight:500;color:var(--ink);white-space:nowrap}
-.dchip-on{position:absolute;inset:-1px;display:flex;align-items:center;gap:8px;padding:0 14px;border-radius:999px;background:var(--brand);color:#fff;opacity:0;animation:dchip 6s ease-in-out -.5s infinite}
-.dchip-on .ico{width:12px;height:12px}
+.dchip-on{position:absolute;inset:-1px;display:flex;align-items:center;gap:8px;padding:0 15px;border-radius:999px;background:var(--brand);color:#fff;opacity:0;animation:dchip 6s ease-in-out -.5s infinite}
+.art .dchip .ico{width:12px;height:12px}
+.dchip>.ico{color:#9fb2d4}
 .dchip:nth-child(1) .dchip-on{opacity:1}
 .dchip:nth-child(2) .dchip-on{animation-delay:-3.5s}
 @keyframes dchip{0%{opacity:0}6%,44%{opacity:1}50%,100%{opacity:0}}
+@media (max-width:959px){.mic{right:14px}.mic-wave{left:20px;right:92px}.art--audio .dchips{left:20px}}
+@media (min-width:1181px){.mic{width:63px;height:95px;right:21px}}
+@media (min-width:560px) and (max-width:959px){.mic-wave{gap:8px}.mic-wave i{width:5px}}
+@media (max-width:345px){.art--audio .dchips{width:134px}}
 
 /* ---- اختبر معلوماتك: سؤال بخيارات وعلامة صح ---- */
 .art--quiz{inset-block-start:20px;inset-inline-end:28px;width:300px;height:162px}
@@ -131,7 +142,7 @@
   .door--studio,.door--podcast{min-height:250px}
   .door--ready{min-height:230px}
   .art--pages{width:min(calc(100% + 44px),460px);margin-block-start:-22px;margin-inline-start:-22px}
-  .art--audio{inset-inline-end:20px}
+  
   .art--quiz{width:min(300px,calc(100% - 44px));inset-inline-end:22px}
 }
 /* التابلت والجوال بالعرض: البطاقة عريضة، فالمشهد يمينًا والنص بجانبه */

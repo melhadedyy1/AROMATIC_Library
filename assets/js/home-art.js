@@ -115,14 +115,32 @@
     return el;
   }
 
-  /* البودكاست: تذبذبات صوتية وخيارات (أسماء البرامج) يُبرز أحدها بالتناوب */
+  /* البودكاست: مايك تخرج منه الذبذبات، قوية عنده وتهدأ كلما ابتعدت، ثم أسماء البرامج.
+     المايك رسم خاص بالمنصة. الذبذبات مرتبة من المايك إلى الخارج، وتأخير كل واحدة أكبر من التي قبلها فتبدو الموجة خارجة منه */
+  var MIC = '<svg viewBox="44 30 112 168"><defs><linearGradient id="mic-ms" x1="0" x2="1"><stop offset="0" stop-color="#8fa0bf"/><stop offset=".22" stop-color="#f4f7fd"/><stop offset=".5" stop-color="#cfd9ea"/><stop offset=".78" stop-color="#ffffff"/><stop offset="1" stop-color="#7d8fb2"/></linearGradient>' +
+    '<linearGradient id="mic-mn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f6fc9"/><stop offset=".45" stop-color="#1A428A"/><stop offset="1" stop-color="#0B2352"/></linearGradient>' +
+    '<linearGradient id="mic-mg" x1="0" x2="1"><stop offset="0" stop-color="#a87a14"/><stop offset=".45" stop-color="#f1cf73"/><stop offset="1" stop-color="#b98718"/></linearGradient>' +
+    '<radialGradient id="mic-mh"><stop offset="0" stop-color="#0B2352" stop-opacity=".32"/><stop offset="1" stop-color="#0B2352" stop-opacity="0"/></radialGradient><clipPath id="mic-mc"><rect x="69" y="38" width="62" height="86" rx="31"/></clipPath></defs><ellipse cx="100" cy="189" rx="58" ry="8" fill="url(#mic-mh)"/>' +
+    '<rect x="95.5" y="140" width="9" height="40" fill="url(#mic-ms)"/><path d="M66 184q4-12 34-12t34 12v3H66z" fill="url(#mic-ms)"/><rect x="66" y="184" width="68" height="4" rx="2" fill="url(#mic-mg)"/>' +
+    '<path d="M60 82v12a40 40 0 0 0 80 0V82" fill="none" stroke="url(#mic-ms)" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="84" r="6.5" fill="url(#mic-mg)"/><circle cx="140" cy="84" r="6.5" fill="url(#mic-mg)"/>' +
+    '<rect x="69" y="38" width="62" height="86" rx="31" fill="url(#mic-ms)"/><g clip-path="url(#mic-mc)" stroke="#1b2f59" stroke-width="4.4" stroke-linecap="round"><path d="M86 46v13M95.3 42v17M104.7 42v17M114 46v13"/><path d="M66 68h27M107 68h27M66 100h27M107 100h27M66 110h27M107 110h27"/></g>' +
+    '<rect x="69" y="77" width="62" height="14" fill="url(#mic-mn)"/><path d="M69 77h62M69 91h62" stroke="url(#mic-mg)" stroke-width="2.4"/><rect x="97" y="62" width="6" height="12" rx="3" fill="url(#mic-ms)"/><path d="M80 52q-5 8-5 20v24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75"/></svg>';
+  function sound() {
+    var out = [];
+    for (var i = 0; i < 40; i++) {
+      var far = i / 39, size = Math.max(5, 48 * (1 - .82 * far) * (.46 + .54 * Math.abs(Math.sin(i * 1.37 + 1.2) * Math.cos(i * .61 + .3))));
+      out.push(h('i', { class: i % 7 === 3 ? 'is-hi' : '', style: 'height:' + size.toFixed(1) + 'px;opacity:' + (1 - .55 * far).toFixed(2) + ';animation-delay:' + (i * .075 - 4.5).toFixed(3) + 's' }));
+    }
+    return h('span', { class: 'mic-wave' }, out);
+  }
   function podcast(M) {
     var shows = M.filter(function (p) { return ((p.podcast || {}).items || []).length; }).slice(0, 2);
     var chips = shows.map(function (p) {
       var t = (p.podcast || {}).title || p.title;
-      return h('span', { class: 'dchip' }, h('span', {}, t), h('span', { class: 'dchip-on' }, AR.ico('play'), t));
+      return h('span', { class: 'dchip' }, AR.ico('play'), h('span', {}, t), h('span', { class: 'dchip-on' }, AR.ico('play'), t));
     });
-    return h('span', { class: 'art art--audio', 'aria-hidden': 'true' }, AR.wave('door-podcast', 30, 'wave--door'), h('span', { class: 'dchips' }, chips));
+    var mic = h('span', { class: 'mic' }); mic.innerHTML = MIC;
+    return h('span', { class: 'art art--audio', 'aria-hidden': 'true' }, sound(), mic, h('span', { class: 'dchips' }, chips));
   }
 
   /* اختبر معلوماتك: بطاقتا سؤال بخيارات، يُختار خيار فتظهر علامة صح ثم ينتقل لسؤال آخر */
