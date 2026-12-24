@@ -33,14 +33,17 @@
 /* ---- الدروس المرئية: يد حقيقية تمسك غلاف الدرس ----
    المشهد يبدأ من حافة البطاقة اليمنى (منها يدخل الكُم)، وكل المقاسات نِسَب من عرضه. الحركة في home-art.js */
 .art--pages{position:relative;flex:none;align-self:flex-start;width:min(calc(100% + 56px),460px);aspect-ratio:1378/740;margin-block:-28px auto;margin-inline-start:-28px}
-.pg{position:absolute;left:4.06%;top:4.5%;width:43.83%;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--mist);box-shadow:0 8px 20px rgba(11,35,82,.28);transform-origin:97.8% 50%}
-.pg img{width:100%;height:100%;object-fit:cover}
-.vid{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,35,82,0) 45%,rgba(6,18,45,.6))}
-.vid-play{position:absolute;left:50%;top:56%;width:25%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--brand);box-shadow:0 3px 12px rgba(4,14,38,.45),0 0 0 4px rgba(255,255,255,.22)}
+.pg{position:absolute;left:4.06%;top:4.5%;width:43.83%;aspect-ratio:16/9;border-radius:8px;background:#1b428a;box-shadow:0 8px 20px rgba(11,35,82,.28);transform-origin:97.8% 50%}
+.pg img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.pg-back{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,#2a52a3,#17387a)}
+/* طبقات جاهزة طوال ظهور البطاقة، فلا يُعاد رسمها عند بدء الحركة وانتهائها */
+.art--pages.is-live .pg,.art--pages.is-live .hand{will-change:transform}
+.vid{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(11,35,82,0) 45%,rgba(6,18,45,.6))}
+.vid-play{position:absolute;left:50%;top:56%;width:25%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--brand);box-shadow:0 3px 12px rgba(4,14,38,.45),0 0 0 4px rgba(255,255,255,.22)}
 .art .vid-play .ico{width:50%;height:50%}
 .vid-bar{position:absolute;left:27%;right:6%;bottom:8%;height:3px;border-radius:3px;background:rgba(255,255,255,.38)}
-.vid-bar i{position:absolute;inset:0;border-radius:3px;background:var(--gold);transform-origin:right center}
-.vid-bar b{position:absolute;inset:0}
+.vid-bar i{position:absolute;inset:0;border-radius:3px;background:var(--gold);transform-origin:right center;transform:scaleX(.42)}
+.vid-bar b{position:absolute;inset:0;transform:translateX(-42%)}
 .vid-bar b::after{content:"";position:absolute;right:-4px;top:-3px;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.4)}
 .hand{position:absolute;z-index:6;left:36.8%;top:0;width:72.57%;aspect-ratio:1000/760;transform-origin:14% 26.7%}
 .hand img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
@@ -99,6 +102,14 @@
   .art--pages{width:min(calc(100% + 44px),460px);margin-block-start:-22px;margin-inline-start:-22px}
   .art--audio{inset-inline-end:20px}
   .art--quiz{width:min(300px,calc(100% - 44px));inset-inline-end:22px}
+}
+/* التابلت والجوال بالعرض: البطاقة عريضة، فالمشهد يمينًا والنص بجانبه */
+@media (min-width:560px) and (max-width:959px){
+  .door--studio{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:1fr auto 1fr;gap:6px 26px}
+  .art--pages{grid-column:1;grid-row:1/-1;width:min(calc(100% + 22px),500px);margin-block:-22px}
+  .door--studio>:not(.art){grid-column:2}
+  .door--studio>h2{align-self:end}
+  .door--studio>.door-count{align-self:start}
 }
 @media (max-width:600px){
   .door--ready{min-height:0}

@@ -97,6 +97,7 @@ free for commercial use under the [Unsplash License](https://unsplash.com/licens
 https://unsplash.com/photos/person-holding-blue-card-with-white-background-V83aFY738OI. The sleeve is drawn.
 The front cover carries a play button and a decorative progress bar (not the learner's progress).
 The motion is in `assets/js/home-art.js`: it plays twice, then again on hover (or when scrolled back to on touch screens), and stays still with reduced motion.
+Each cycle is one timeline started at once (`CYCLE`, `track()`), and on touch or low-power devices the other home art waits until the hand is done.
 
 ## Local preview
 
