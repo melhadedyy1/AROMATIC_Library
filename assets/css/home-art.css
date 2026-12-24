@@ -8,26 +8,52 @@
 .door--studio,.door--podcast{min-height:250px}
 .door--ready{min-height:204px}
 
-/* ---- مكتبة المعرفة: كل كرت يبدّل غلافه ---- */
-.fan-slot{position:absolute;top:0;width:29%;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:var(--mist);box-shadow:0 10px 24px rgba(0,0,0,.32)}
-.fan-slot:nth-child(1){inset-inline-start:5%;transform:translateY(22px)}
-.fan-slot:nth-child(2){inset-inline-start:35.5%}
-.fan-slot:nth-child(3){inset-inline-start:66%;transform:translateY(22px)}
-@media (min-width:1181px){
-  .fan-slot{width:41%}
-  .fan-slot:nth-child(1){inset-inline-start:5%;transform:translateY(calc(100% - 32px))}
-  .fan-slot:nth-child(2){inset-inline-start:29.5%;z-index:1}
-  .fan-slot:nth-child(3){inset-inline-start:54%;transform:translateY(calc(100% - 32px))}
-}
+/* ---- مكتبة المعرفة: كروت تدور، وتحتها منصة منتجات الكرت الأوسط ----
+   المواضع نفسها مكتوبة في spot() داخل home-art.js لأنها نقاط الحركة */
+.fan{z-index:1}
+.fan-slot{position:absolute;top:0;inset-inline-start:35.5%;width:29%;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#1b428a;box-shadow:0 10px 24px rgba(0,0,0,.32)}
 .fan-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.fan-slot img+img{opacity:0}
-.fan.is-cycling .fan-slot img{animation:fanx 10s ease-in-out infinite;animation-delay:calc(var(--k,0)*-5s - var(--s,0s))}
-@keyframes fanx{
-  0%{opacity:0;transform:translateY(14px) scale(1.06)}
-  5%{opacity:1;transform:none}
-  47%{opacity:1;transform:none}
-  52%{opacity:0;transform:translateY(-8px) scale(1.04)}
-  100%{opacity:0;transform:translateY(-8px) scale(1.04)}
+.fan-slot[data-p="0"]{z-index:3}
+.fan-slot[data-p="1"]{z-index:2;transform:translate(-105.17%,22px)}
+.fan-slot[data-p="2"]{z-index:2;transform:translate(105.17%,22px)}
+.fan-slot[data-p="3"]{z-index:1;opacity:0;transform:translate(0,22px) scale(.84)}
+.fan.is-live .fan-slot{will-change:transform}
+.fan,.st-in{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+/* --h ارتفاع أطول منتج، و--p ارتفاع المنصة، وem = عُشر --h */
+.pstage{--h:140px;--p:34px;position:absolute;z-index:1;left:34px;right:215px;bottom:26px;height:calc(var(--h) + var(--p)*.6);max-width:430px;font-size:calc(var(--h)/10);direction:ltr;pointer-events:none;opacity:0}
+.pstage.is-ready{opacity:1;transition:opacity .4s}
+.st-in,.st-group,.st-tints,.st-tints i{position:absolute;inset:0}
+.st-glow{position:absolute;inset:-6% -4% -12%;background:radial-gradient(50% 50% at 50% 60%,rgba(84,134,236,.5),rgba(48,92,192,.2) 55%,rgba(20,50,120,0))}
+.st-tints i{inset:4% -2% -22%;opacity:0;background:radial-gradient(46% 40% at 50% 72%,rgba(var(--c),.5),rgba(var(--c),.16) 55%,rgba(var(--c),0))}
+.st-base{position:absolute;left:0;right:0;bottom:0;height:var(--p);border-radius:50%;background:radial-gradient(60% 90% at 50% 20%,#2c57ab,#12326f 70%,#0c2558);box-shadow:0 1.5px 0 var(--gold),0 7px 0 #0a1f4c,0 8px 0 rgba(209,160,42,.45),0 18px 26px rgba(0,0,0,.42)}
+.st-group{display:flex;align-items:flex-end;justify-content:center;gap:0;visibility:hidden}
+.st-group.is-on{visibility:visible}
+.st-item{position:relative;flex:none;height:calc(var(--h)*var(--k));margin:0 calc(var(--h)*var(--g)/2);bottom:calc(var(--p)*.62)}
+.st-item.is-front{z-index:1;bottom:calc(var(--p)*.34)}
+.st-body{position:absolute;inset:0;transform-origin:50% 100%}
+.st-body img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.st-body .st-echo{top:calc(100% - 1px);transform:scaleY(-1);opacity:.26;-webkit-mask-image:linear-gradient(0deg,#000,transparent 13%);mask-image:linear-gradient(0deg,#000,transparent 13%)}
+.st-shade{position:absolute;left:-2%;right:-2%;bottom:-.24em;height:.5em;border-radius:50%;background:radial-gradient(50% 50%,rgba(2,9,28,.85),rgba(2,9,28,.45) 60%,rgba(2,9,28,0))}
+.st-gleam{position:absolute;inset:0;overflow:hidden;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.st-gleam i{position:absolute;top:0;bottom:0;left:0;width:45%;transform:translateX(-130%);background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.42) 50%,rgba(255,255,255,0))}
+@media (min-width:1181px){
+  .fan-slot{inset-inline-start:29.5%;width:41%}
+  .fan-slot[data-p="1"]{transform:translate(-59.76%,calc(100% - 32px))}
+  .fan-slot[data-p="2"]{transform:translate(59.76%,calc(100% - 32px))}
+  .fan-slot[data-p="3"]{transform:translate(0,calc(100% - 32px)) scale(.84)}
+  .pstage{--h:204px;--p:46px;left:22px;right:208px;bottom:30px}
+}
+@media (min-width:560px) and (max-width:1180px){
+  .door--library{min-height:420px}
+}
+@media (pointer:coarse){.st-echo{display:none}}
+@media (min-width:1101px) and (max-width:1180px){.pstage{--h:122px}}
+@media (min-width:1400px){.pstage{--h:188px}}
+@media (max-width:559px){
+  .pstage{--h:min(132px,calc((100vw - 230px)*.75));--p:24px;left:12px;right:186px;bottom:24px}
+}
+@media (max-width:345px){
+  .pstage{--h:92px;--p:20px;left:40px;right:40px;bottom:126px}
 }
 
 /* ---- الدروس المرئية: يد حقيقية تمسك غلاف الدرس ----
@@ -57,17 +83,17 @@
 .dchips{display:grid;gap:6px}
 .dchip{position:relative;display:flex;align-items:center;min-height:30px;padding:0 14px;border-radius:999px;background:var(--white);border:1px solid var(--line);
   font-size:var(--t14);font-weight:500;color:var(--ink);white-space:nowrap}
-.dchip-on{position:absolute;inset:-1px;display:flex;align-items:center;gap:8px;padding:0 14px;border-radius:999px;background:var(--brand);color:#fff;opacity:0;animation:dchip 6s ease-in-out infinite}
+.dchip-on{position:absolute;inset:-1px;display:flex;align-items:center;gap:8px;padding:0 14px;border-radius:999px;background:var(--brand);color:#fff;opacity:0;animation:dchip 6s ease-in-out -.5s infinite}
 .dchip-on .ico{width:12px;height:12px}
 .dchip:nth-child(1) .dchip-on{opacity:1}
-.dchip:nth-child(2) .dchip-on{animation-delay:-3s}
+.dchip:nth-child(2) .dchip-on{animation-delay:-3.5s}
 @keyframes dchip{0%{opacity:0}6%,44%{opacity:1}50%,100%{opacity:0}}
 
 /* ---- اختبر معلوماتك: سؤال بخيارات وعلامة صح ---- */
 .art--quiz{inset-block-start:20px;inset-inline-end:28px;width:300px;height:162px}
 .qc{position:absolute;inset:0;display:grid;align-content:start;gap:10px;padding:14px 16px;border-radius:var(--r-m);background:var(--white);border:1px solid var(--line);box-shadow:0 8px 20px rgba(20,33,61,.1);
-  animation:qc 8s ease-in-out infinite}
-.qc:nth-child(2){opacity:0;animation-delay:-4s}
+  animation:qc 8s ease-in-out -.6s infinite}
+.qc:nth-child(2){opacity:0;animation-delay:-4.6s}
 @keyframes qc{
   0%{opacity:0;transform:translateX(18px)}
   5%,45%{opacity:1;transform:none}
@@ -86,8 +112,8 @@
 .opt-l{display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:50%;background:var(--mist);font-size:var(--t12);font-weight:700;color:var(--brand)}
 .opt b{flex:1;height:6px}
 .opt-ok{position:absolute;inset:-1px;display:flex;align-items:center;justify-content:space-between;padding:0 8px;border-radius:var(--r-s);border:1px solid var(--ok);background:rgba(31,122,87,.1);
-  color:var(--ok);opacity:0;animation:ok 8s ease-in-out infinite}
-.qc:nth-child(2) .opt-ok{animation-delay:-4s}
+  color:var(--ok);opacity:0;animation:ok 8s ease-in-out -.6s infinite}
+.qc:nth-child(2) .opt-ok{animation-delay:-4.6s}
 .art .opt-ok .ico{width:16px;height:16px;margin-inline-start:auto}
 .opt-ok svg{stroke-width:3}
 .opt.is-sel .opt-l{background:var(--brand);color:#fff}
@@ -118,4 +144,6 @@
 }
 
 /* الأصل «متوقفة»: تُكتب أخيرًا بخصوصية أعلى لأن اختصار animation يعيد الحالة إلى running */
-.art:not(.is-live) *,.fan:not(.is-live) .fan-slot img{animation-play-state:paused}
+.art:not(.is-live) *{animation-play-state:paused}
+/* وما يظهر ويختفي يعود لتكوينه الثابت الكامل، فلا يتجمّد باهتًا أو فارغًا وهو ينتظر */
+.art:not(.is-live) .qc,.art:not(.is-live) .opt-ok,.art:not(.is-live) .dchip-on{animation:none}

@@ -90,6 +90,14 @@ python tools\build_lesson_covers.py sales-l1  # only this lesson
 The script writes `content/media/<lesson id>.webp` and changes only `poster` in `data/media.js`.
 Run it after adding or renaming a lesson, and after `unbundle.ps1`.
 
+## Home page product stage
+
+The library card shows four kits in rotation. The kit in the middle decides which products stand on the stage (`SCENES` in `assets/js/home-art.js`), and the light takes its colour from those products. Only use products that belong to the kit.
+
+- Images: `assets/img/products/*.webp`, transparent cut-outs of AROMATIC's own product photos. Update the width and height in `SCENES` if a file changes.
+- Motion: one timeline per 5 s turn, transform and opacity only. It runs while the card is visible, stops after two rounds, waits for the hand on touch or low-power devices, and is still with reduced motion.
+- The reflection, shine and pointer tilt are off on touch screens.
+
 ## Home page hand
 
 `assets/img/hand.webp` (and its contact shadow, `hand-shadow.webp`) is cut out from a photo by Thalia Karr on Unsplash,

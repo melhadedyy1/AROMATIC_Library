@@ -623,7 +623,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
       ] : [doorCount(AR.n(qs, 'q') + ' في ' + AR.n(T.length, 'topic', true))];
 
       var doors = AR.h('div', { class: 'doors' },
-        AR.h('a', { class: 'door door--library', href: '#/library' }, fan,
+        AR.h('a', { class: 'door door--library', href: '#/library' }, fan, fan.stage,
           AR.h('span', { class: 'door-text' },
             AR.h('h2', {}, 'مكتبة المعرفة'),
             AR.h('p', {}, 'الحقائب التدريبية لكل منتج'),
