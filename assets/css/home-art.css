@@ -13,6 +13,12 @@
 .fan-slot:nth-child(1){inset-inline-start:5%;transform:translateY(22px)}
 .fan-slot:nth-child(2){inset-inline-start:35.5%}
 .fan-slot:nth-child(3){inset-inline-start:66%;transform:translateY(22px)}
+@media (min-width:1181px){
+  .fan-slot{width:41%}
+  .fan-slot:nth-child(1){inset-inline-start:5%;transform:translateY(calc(100% - 32px))}
+  .fan-slot:nth-child(2){inset-inline-start:29.5%;z-index:1}
+  .fan-slot:nth-child(3){inset-inline-start:54%;transform:translateY(calc(100% - 32px))}
+}
 .fan-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .fan-slot img+img{opacity:0}
 .fan.is-cycling .fan-slot img{animation:fanx 10s ease-in-out infinite;animation-delay:calc(var(--k,0)*-5s - var(--s,0s))}
@@ -24,63 +30,14 @@
   100%{opacity:0;transform:translateY(-8px) scale(1.04)}
 }
 
-/* ---- الدروس المرئية: صفحات تُقلب بيد، تنثني بمنظور ثلاثي الأبعاد حول حافتها ----
-   الدورة 10.8s للصفحة و3.6s لليد، فتتزامن اللمسة (50%) مع بداية الانثناء (16.67%) في كل صفحة. */
-.art--pages{inset-block-start:18px;inset-inline-end:44px;width:172px;aspect-ratio:16/9;perspective:620px}
-.pg{position:absolute;inset:0;border-radius:8px;overflow:hidden;background:#F4F7FC;box-shadow:0 8px 20px rgba(11,35,82,.28);transform-origin:0 50%;
-  animation:pg 10.8s linear infinite}
-.pg img{width:100%;height:100%;object-fit:cover;animation:pgimg 10.8s linear infinite;animation-delay:inherit}
-.pg::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(11,35,82,0),rgba(11,35,82,.7));opacity:0;animation:pgshade 10.8s linear infinite;animation-delay:inherit}
-.pg:nth-child(1){z-index:4;animation-delay:0s}
-.pg:nth-child(2){animation-delay:-7.2s;transform:translate(-13px,8px) scale(.88);opacity:.85}
-.pg:nth-child(3){animation-delay:-3.6s;transform:translate(-26px,16px) scale(.76);opacity:.55}
-@keyframes pg{
-  0%,16.67%{transform:none;opacity:1;z-index:4}
-  18.34%{transform:rotateY(-4deg);opacity:1;z-index:4}
-  20.0%{transform:rotateY(-16deg);opacity:1;z-index:4}
-  21.67%{transform:rotateY(-33deg);opacity:1;z-index:4}
-  23.34%{transform:rotateY(-52deg);opacity:1;z-index:4}
-  25.0%{transform:rotateY(-71deg);opacity:1;z-index:4}
-  26.67%{transform:rotateY(-88deg);opacity:1;z-index:4}
-  28.33%{transform:rotateY(-100deg);opacity:1;z-index:4}
-  30%{transform:rotateY(-104deg);opacity:0;z-index:4}
-  30.1%,36%{transform:translate(-26px,16px) scale(.76);opacity:0;z-index:1}
-  38%,63.3%{transform:translate(-26px,16px) scale(.76);opacity:.55;z-index:1}
-  70%,96.7%{transform:translate(-13px,8px) scale(.88);opacity:.85;z-index:2}
-  100%{transform:none;opacity:1;z-index:4}
-}
-@keyframes pgimg{0%,27.83%{opacity:1}28.33%,30%{opacity:0}30.1%,100%{opacity:1}}
-@keyframes pgshade{
-  0%,16.67%{opacity:0}
-  18.34%{opacity:0.09}
-  20.0%{opacity:0.2}
-  21.67%{opacity:0.33}
-  23.34%{opacity:0.45}
-  25.0%{opacity:0.53}
-  26.67%{opacity:0.55}
-  28.33%{opacity:0.55}
-  30%{opacity:.2}
-  30.1%,100%{opacity:0}
-}
-/* اليد: SVG مضمّن في home-art.js؛ origin عند طرف الأصابع فتحدَّد الحركة بمكان اللمس مباشرة */
-.hand{position:absolute;z-index:6;left:0;top:0;width:84px;height:113px;opacity:0;transform-origin:46% 5%;animation:hand 3.6s linear infinite}
-.hand svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 8px rgba(11,35,82,.35))}
-@keyframes hand{
-  0%,5%{opacity:0;transform:translate(231px,64px) rotate(-80deg) scale(1)}
-  22%{opacity:1;transform:translate(197px,56px) rotate(-80deg) scale(1);animation-timing-function:cubic-bezier(.25,.8,.3,1)}
-  46%{opacity:1;transform:translate(145px,50px) rotate(-80deg) scale(1)}
-  50%{opacity:1;transform:translate(128px,50px) rotate(-78deg) scale(0.96)}
-  55%{opacity:1;transform:translate(128px,43px) rotate(-80deg) scale(1)}
-  60%{opacity:1;transform:translate(122px,36px) rotate(-80deg) scale(1)}
-  65%{opacity:1;transform:translate(101px,32px) rotate(-80deg) scale(1)}
-  70%{opacity:1;transform:translate(62px,30px) rotate(-80deg) scale(1)}
-  75%{opacity:1;transform:translate(12px,32px) rotate(-80deg) scale(1)}
-  80%{opacity:1;transform:translate(-37px,36px) rotate(-80deg) scale(1)}
-  85%{opacity:1;transform:translate(-72px,43px) rotate(-80deg) scale(1)}
-  90%{opacity:1;transform:translate(-85px,50px) rotate(-80deg) scale(1)}
-  94%{opacity:0;transform:translate(-99px,60px) rotate(-72deg) scale(0.96)}
-  100%{opacity:0;transform:translate(231px,64px) rotate(-80deg) scale(1)}
-}
+/* ---- الدروس المرئية: يد حقيقية تمسك غلاف الدرس ----
+   المشهد يبدأ من حافة البطاقة اليمنى (منها يدخل الكُم)، وكل المقاسات نِسَب من عرضه. الحركة في home-art.js */
+.art--pages{position:relative;flex:none;align-self:flex-start;width:min(calc(100% + 56px),460px);aspect-ratio:1378/740;margin-block:-28px auto;margin-inline-start:-28px}
+.pg{position:absolute;left:4.06%;top:4.5%;width:43.83%;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--mist);box-shadow:0 8px 20px rgba(11,35,82,.28);transform-origin:97.8% 50%}
+.pg img{width:100%;height:100%;object-fit:cover}
+.hand{position:absolute;z-index:6;left:36.8%;top:0;width:72.57%;aspect-ratio:1000/760;transform-origin:14% 26.7%}
+.hand img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.hand .hand-shade{inset:26% auto auto 0;width:20%;height:30%}
 
 /* ---- البودكاست: تذبذبات وخيارات ---- */
 .art--audio{inset-block-start:18px;inset-inline-end:24px;width:172px;display:grid;gap:8px}
@@ -132,7 +89,7 @@
 @media (max-width:959px){
   .door--studio,.door--podcast{min-height:250px}
   .door--ready{min-height:230px}
-  .art--pages{inset-inline-end:44px}
+  .art--pages{width:min(calc(100% + 44px),460px);margin-block-start:-22px;margin-inline-start:-22px}
   .art--audio{inset-inline-end:20px}
   .art--quiz{width:min(300px,calc(100% - 44px));inset-inline-end:22px}
 }

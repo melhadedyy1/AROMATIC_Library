@@ -90,6 +90,13 @@ python tools\build_lesson_covers.py sales-l1  # only this lesson
 The script writes `content/media/<lesson id>.webp` and changes only `poster` in `data/media.js`.
 Run it after adding or renaming a lesson, and after `unbundle.ps1`.
 
+## Home page hand
+
+`assets/img/hand.webp` (and its contact shadow, `hand-shadow.webp`) is cut out from a photo by Thalia Karr on Unsplash,
+free for commercial use under the [Unsplash License](https://unsplash.com/license):
+https://unsplash.com/photos/person-holding-blue-card-with-white-background-V83aFY738OI. The sleeve is drawn.
+The motion is in `assets/js/home-art.js`: it plays twice, then again on hover, and stays still on phones and with reduced motion.
+
 ## Local preview
 
 The site must be served over HTTP; opening `index.html` directly (`file://`) cannot fetch the kits.

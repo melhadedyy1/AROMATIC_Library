@@ -628,7 +628,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
             AR.h('h2', {}, 'مكتبة المعرفة'),
             AR.h('p', {}, 'الحقائب التدريبية لكل منتج'),
             doorCount(AR.n(K.length, 'kit') + ' في ' + AR.n(C.length, 'cat', true)))),
-        AR.h('a', { class: 'door door--studio', href: '#/studio' }, AR.ico('video'), A.pages(M),
+        AR.h('a', { class: 'door door--studio', href: '#/studio' }, A.pages(M) || AR.ico('video'),
           AR.h('h2', {}, 'الدروس المرئية'),
           AR.h('p', {}, 'استوديو التعلّم: دروس قصيرة لكل دورة'),
           doorCount(lessonsText)),
